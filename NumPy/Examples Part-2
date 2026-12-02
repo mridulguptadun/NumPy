@@ -1,0 +1,238 @@
+
+Part A: 15 Basic Level Questions
+
+Q1. Create a 1-D array [10, 20, 30, 40] with int8 data type and convert it to float32 using .astype().
+python
+import numpy as np
+
+arr = np.array([10, 20, 30, 40], dtype=np.int8)
+arr_float = arr.astype(np.float32)
+print(arr_float, arr_float.dtype)
+Use code with caution.
+Q2. Convert an array of floats [1.9, 2.5, 3.1, 0.0] into integers (int32) and observe how decimals are truncated.
+python
+import numpy as np
+
+arr = np.array([1.9, 2.5, 3.1, 0.0])
+print(arr.astype(np.int32))
+Use code with caution.
+Q3. Convert a numeric array [0, 5, -2, 0, 10] into a boolean array (np.bool_).
+python
+import numpy as np
+
+arr = np.array([0, 5, -2, 0, 10])
+print(arr.astype(np.bool_))
+Use code with caution.
+Q4. Check whether np.int16 can be safely cast to np.int64 using np.can_cast().
+python
+import numpy as np
+
+print(np.can_cast(np.int16, np.int64))
+Use code with caution.
+Q5. Given arr = np.array([10, 20, 30, 40, 50, 60]), extract the first element, the last element, and the second-to-last element.
+python
+import numpy as np
+
+arr = np.array([10, 20, 30, 40, 50, 60])
+print("First:", arr[0])
+print("Last:", arr[-1])
+print("Second-to-last:", arr[-2])
+Use code with caution.
+Q6. Reverse the 1-D array arr = np.arange(1, 11) using slicing.
+python
+import numpy as np
+
+arr = np.arange(1, 11)
+print(arr[::-1])
+Use code with caution.
+Q7. Extract every alternate element starting from index 1 to 8 in arr = np.arange(10, 20).
+python
+import numpy as np
+
+arr = np.arange(10, 20)
+print(arr[1:9:2])
+Use code with caution.
+Q8. Given a 3x3 matrix M = np.arange(1, 10).reshape(3, 3), access the element at row 1, column 2.
+python
+import numpy as np
+
+M = np.arange(1, 10).reshape(3, 3)
+print(M[1, 2])
+Use code with caution.
+Q9. Extract the entire second row and the entire third column separately from M = np.arange(1, 10).reshape(3, 3).
+python
+import numpy as np
+
+M = np.arange(1, 10).reshape(3, 3)
+print("Second Row:", M[1, :])
+print("Third Column:", M[:, 2])
+Use code with caution.
+Q10. Extract the top-left 2x2 sub-matrix from M = np.arange(1, 17).reshape(4, 4).
+python
+import numpy as np
+
+M = np.arange(1, 17).reshape(4, 4)
+print(M[:2, :2])
+Use code with caution.
+Q11. Convert a 1-D array a = np.array([1, 2, 3, 4]) into a 2-D column vector of shape (4, 1) using np.newaxis.
+python
+import numpy as np
+
+a = np.array([1, 2, 3, 4])
+col_vec = a[:, np.newaxis]
+print(col_vec.shape)
+print(col_vec)
+Use code with caution.
+Q12. Use Boolean Masking to extract all numbers greater than 25 from arr = np.array([12, 30, 5, 45, 25, 60]).
+python
+import numpy as np
+
+arr = np.array([12, 30, 5, 45, 25, 60])
+print(arr[arr > 25])
+Use code with caution.
+Q13. Replace all negative numbers in arr = np.array([4, -1, 7, -5, 9, -2]) with 0 using boolean indexing.
+python
+import numpy as np
+
+arr = np.array([4, -1, 7, -5, 9, -2])
+arr[arr < 0] = 0
+print(arr)
+Use code with caution.
+Q14. Use Fancy Indexing to extract elements at indices 0, 3, and 5 from arr = np.array([100, 200, 300, 400, 500, 600]).
+python
+import numpy as np
+
+arr = np.array([100, 200, 300, 400, 500, 600])
+print(arr[[0, 3, 5]])
+Use code with caution.
+Q15. Find the indices of all non-zero elements in arr = np.array([0, 15, 0, 0, 42, 8, 0]) using np.nonzero().
+python
+import numpy as np
+
+arr = np.array([0, 15, 0, 0, 42, 8, 0])
+print(np.nonzero(arr)[0])
+Use code with caution.
+
+Part B: 15 Medium Level Questions
+
+Q16. Given M = np.arange(1, 26).reshape(5, 5), extract the inner 3x3 sub-matrix (excluding the outer border).
+python
+import numpy as np
+
+M = np.arange(1, 26).reshape(5, 5)
+print(M[1:4, 1:4])
+Use code with caution.
+Q17. Given M = np.arange(1, 17).reshape(4, 4), reverse both the rows and the columns simultaneously using slicing.
+python
+import numpy as np
+
+M = np.arange(1, 17).reshape(4, 4)
+print(M[::-1, ::-1])
+Use code with caution.
+Q18. Create a 5x5 matrix of zeros and set its border elements to 1 using slicing.
+python
+import numpy as np
+
+grid = np.zeros((5, 5), dtype=int)
+grid[0, :] = 1
+grid[-1, :] = 1
+grid[:, 0] = 1
+grid[:, -1] = 1
+print(grid)
+Use code with caution.
+Q19. Given a 3-D array A = np.arange(1, 25).reshape(2, 3, 4), use Ellipsis (...) to extract the last column of every block.
+python
+import numpy as np
+
+A = np.arange(1, 25).reshape(2, 3, 4)
+print(A[..., -1])
+Use code with caution.
+Q20. Create a reusable slice(1, 8, 2) object and apply it to extract elements from arr = np.arange(10, 100, 10).
+python
+import numpy as np
+
+arr = np.arange(10, 100, 10)
+s = slice(1, 8, 2)
+print(arr[s])
+Use code with caution.
+Q21. Extract all even numbers between 20 and 60 (inclusive) from arr = np.arange(1, 80) using compound boolean conditions (&).
+python
+import numpy as np
+
+arr = np.arange(1, 80)
+result = arr[(arr >= 20) & (arr <= 60) & (arr % 2 == 0)]
+print(result)
+Use code with caution.
+Q22. Use the bitwise NOT operator (~) with boolean masking to extract all elements from arr = np.array([10, 20, 30, 40, 50]) that are NOT divisible by 20.
+python
+import numpy as np
+
+arr = np.array([10, 20, 30, 40, 50])
+print(arr[~(arr % 20 == 0)])
+Use code with caution.
+Q23. Given M = np.arange(1, 17).reshape(4, 4), use Fancy Indexing to select rows 3, 0, and 2 in that exact order.
+python
+import numpy as np
+
+M = np.arange(1, 17).reshape(4, 4)
+print(M[[3, 0, 2]])
+Use code with caution.
+Q24. Given M = np.arange(1, 17).reshape(4, 4), use np.ix_() to extract the 2x2 sub-grid formed by intersecting rows [1, 3] and columns [0, 2].
+python
+import numpy as np
+
+M = np.arange(1, 17).reshape(4, 4)
+print(M[np.ix_([1, 3], [0, 2])])
+Use code with caution.
+Q25. Use np.where() on scores = np.array([45, 78, 32, 90, 55]) to replace scores >= 50 with "Pass" and < 50 with "Fail".
+python
+import numpy as np
+
+scores = np.array([45, 78, 32, 90, 55])
+status = np.where(scores >= 50, "Pass", "Fail")
+print(status)
+Use code with caution.
+Q26. Use np.select() to categorize temps = np.array([12, 24, 35, 8, 29]) into "Cold" (< 15), "Warm" (15 to 30), and "Hot" (> 30).
+python
+import numpy as np
+
+temps = np.array([12, 24, 35, 8, 29])
+conds = [temps < 15, (temps >= 15) & (temps <= 30), temps > 30]
+choices = ["Cold", "Warm", "Hot"]
+print(np.select(conds, choices, default="Unknown"))
+Use code with caution.
+Q27. Find the exact (row, col) coordinates of all elements greater than 12 in M = np.arange(1, 17).reshape(4, 4) using np.argwhere().
+python
+import numpy as np
+
+M = np.arange(1, 17).reshape(4, 4)
+print(np.argwhere(M > 12))
+Use code with caution.
+Q28. Use np.extract() to pull out all numbers divisible by 7 as a 1-D array from M = np.arange(1, 30).reshape(5, -1) (or a 5x5 matrix np.arange(1, 26).reshape(5, 5)).
+python
+import numpy as np
+
+M = np.arange(1, 26).reshape(5, 5)
+print(np.extract(M % 7 == 0, M))
+Use code with caution.
+Q29. Given M = np.arange(1, 13).reshape(3, 4), use np.take() to extract columns 1 and 3 along axis=1, and then use np.put() to replace the first and last flattened elements with 999.
+python
+import numpy as np
+
+M = np.arange(1, 13).reshape(3, 4)
+cols = np.take(M, [1, 3], axis=1)
+print("Taken columns:\n", cols)
+
+np.put(M, [0, -1], [999, 999])
+print("After np.put:\n", M)
+Use code with caution.
+Q30. Verify memory sharing (np.shares_memory()) between an original array A = np.arange(10), a basic slice B = A[2:6], and a fancy-indexed copy C = A[[2, 3, 4, 5]].
+python
+import numpy as np
+
+A = np.arange(10)
+B = A[2:6]
+C = A[[2, 3, 4, 5]]
+
+print("Slice shares memory (View):", np.shares_memory(A, B))
+print("Fancy indexing shares memory (Copy):", np.shares_memory(A, C))
