@@ -1,0 +1,154 @@
+Part A: 10 Basic Level Questions
+
+Q1. Create a 1-D NumPy array from a Python list [10, 20, 30, 40, 50] and print its type.
+
+import numpy as np
+arr = np.array([10, 20, 30, 40, 50])
+print(arr)
+print(type(arr))
+============================================================================================================================
+
+Q2. Create a 2-D NumPy array with 2 rows and 3 columns, and print its number of dimensions (.ndim) and shape (.shape).
+
+import numpy as np
+arr = np.array([[1, 2, 3], [4, 5, 6]])
+print("Dimensions:", arr.ndim)
+print("Shape:", arr.shape)
+============================================================================================================================
+
+Q3. Create a 3x4 matrix filled entirely with zeros.
+
+import numpy as np
+zeros_arr = np.zeros((3, 4))
+print(zeros_arr)
+============================================================================================================================
+
+Q4. Create a 2x5 matrix filled entirely with integer ones (int32).
+
+import numpy as np
+ones_arr = np.ones((2, 5), dtype=np.int32)
+print(ones_arr)
+============================================================================================================================
+
+Q5. Create a 3x3 array filled with the constant number 9.
+
+import numpy as np
+full_arr = np.full((3, 3), 9)
+print(full_arr)
+============================================================================================================================
+
+Q6. Generate a 1-D array of all odd numbers from 1 to 20 using np.arange().
+
+import numpy as np
+odd_arr = np.arange(1, 21, 2)
+print(odd_arr)
+============================================================================================================================
+
+Q7. Generate an array of 5 evenly spaced numbers between 0 and 100 (inclusive).
+
+import numpy as np
+lin_arr = np.linspace(0, 100, 5)
+print(lin_arr)
+============================================================================================================================
+
+Q8. Create a 4x4 Identity Matrix using np.identity().
+
+import numpy as np
+id_matrix = np.identity(4)
+print(id_matrix)
+============================================================================================================================
+
+Q9. Find the total number of elements (.size) and data type (.dtype) of the array [[1.5, 2.5], [3.5, 4.5]].
+
+import numpy as np
+arr = np.array([[1.5, 2.5], [3.5, 4.5]])
+print("Total Elements:", arr.size)
+print("Data Type:", arr.dtype)
+============================================================================================================================
+
+Q10. Generate a 1-D array of 6 random integers between 10 and 50.
+
+import numpy as np
+rand_ints = np.random.randint(10, 50, size=6)
+print(rand_ints)
+============================================================================================================================
+
+Part B: 10 Medium Level Questions
+
+Q11. Create a 3x3 matrix with int64 elements and calculate the total memory consumed in bytes using .itemsize and .nbytes.
+
+import numpy as np
+arr = np.ones((3, 3), dtype=np.int64)
+print("Bytes per element:", arr.itemsize)
+print("Total bytes consumed:", arr.nbytes)
+============================================================================================================================
+
+Q12. Create a 4x4 matrix where the main diagonal elements are [5, 10, 15, 20] and all other elements are 0.
+
+import numpy as np
+diag_arr = np.diag([5, 10, 15, 20])
+print(diag_arr)
+============================================================================================================================
+
+Q13. Create a 3x5 rectangular matrix with 1s on the main diagonal and 0s elsewhere using np.eye().
+
+import numpy as np
+rect_eye = np.eye(3, 5)
+print(rect_eye)
+============================================================================================================================
+
+Q14. Given an array A = np.array([[10, 20], [30, 40], [50, 60]]), create a new array of the exact same shape filled with 99 without hardcoding the shape.
+
+import numpy as np
+A = np.array([[10, 20], [30, 40], [50, 60]])
+B = np.full_like(A, 99)
+print(B)
+============================================================================================================================
+
+Q15. Create a 3-D array of shape (2, 2, 3) filled with random floats between 0 and 1, and print its .strides.
+
+import numpy as np
+arr_3d = np.random.rand(2, 2, 3)
+print("Array:\n", arr_3d)
+print("Strides:", arr_3d.strides)
+============================================================================================================================
+
+Q16. Create a 2x3 matrix, find its Transpose using .T, and print the shapes before and after transposing.
+
+import numpy as np
+arr = np.array([[1, 2, 3], [4, 5, 6]])
+transposed = arr.T
+print("Original Shape:", arr.shape)
+print("Transposed Shape:", transposed.shape)
+print(transposed)
+============================================================================================================================
+
+Q17. Generate an array of 4 numbers spaced evenly on a logarithmic scale between 10¹ and 10⁴.
+
+import numpy as np
+log_arr = np.logspace(1, 4, 4)
+print(log_arr)
+============================================================================================================================
+
+Q18. Create a complex number array [2+3j, 4-5j, 6+7j] and extract its real and imaginary parts separately.
+
+import numpy as np
+comp_arr = np.array([2 + 3j, 4 - 5j, 6 + 7j])
+print("Real Part:", comp_arr.real)
+print("Imaginary Part:", comp_arr.imag)
+============================================================================================================================
+
+Q19. Use np.random.seed(10) to generate a reproducible 3x3 matrix of numbers from a Standard Normal Distribution.
+
+import numpy as np
+np.random.seed(10)
+norm_arr = np.random.randn(3, 3)
+print(norm_arr)
+============================================================================================================================
+
+Q20. Create a 2x3 matrix and iterate through every single element in a single for loop without using nested loops.
+
+import numpy as np
+arr = np.array([[10, 20, 30], [40, 50, 60]])
+for val in arr.flat:
+    print(val, end=" ")
